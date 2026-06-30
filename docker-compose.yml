@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  localstack:
+    container_name: localstack_aws
+    image: localstack/localstack:3.0
+    ports:
+      - "127.0.0.1:4566:4566"            # Puerto principal de la API de LocalStack
+      - "127.0.0.1:4510-4559:4510-4559"  # Puertos externos para servicios específicos
+    environment:
+      - SERVICES=s3,dynamodb,sns,lambda,events,iam
+      - AWS_DEFAULT_REGION=us-east-1
+      - LAMBDA_PROVIDER=local
+    volumes:
+      - "${LOCALSTACK_VOLUME_DIR:-./volume}:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"

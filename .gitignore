@@ -1,0 +1,11 @@
+# Estado local de Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Archivos comprimidos que genera Terraform
+*.zip
+
+# Datos locales de LocalStack y Docker
+volume/
